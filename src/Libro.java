@@ -84,9 +84,7 @@ public class Libro {
                 "\n stock: "+ this.stock);
     }
 
-    public void  disminuirStock(){}
-
-    @Override // pepito wallace was here :D
+    @Override
     public String toString() {
         return "libro{" +
                 "idLibro=" + idLibro +
@@ -94,14 +92,16 @@ public class Libro {
                 ", autor='" + autor + '\'' +
                 ", isbn='" + isbn + '\'' +
                 ", Año de publicación='" + anioPublicacion + '\'' +
-                ", Stock=" + stock +
+                "public enum Estado {\n" +
+                "    ACTIVO, DEVUELTO\n" +
+                "}, Stock=" + stock +
                 '}';
     }
 
     public void disminuirStock() {
-       if (this.stock 0){
-        }
-       this.stock = this.stock -1;
+       if (this.stock < 0){
+           this.stock = this.stock -1;
+       }
     }
 
     public void aumentarStock() {
